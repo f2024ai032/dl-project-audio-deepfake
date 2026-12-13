@@ -28,17 +28,29 @@ Large datasets are not stored in this repository. See `data/README.md` for downl
 
 ## Project status (update every week)
 - [x] Week 1: proposal, literature table, repository
-- [ ] Week 2: data preparation and baseline model
+- [x] Week 2: data preparation and baseline model (see `notebooks/01_eda_baseline.ipynb`)
 - [ ] Week 3: improved model and experiments
 - [ ] Week 4: deployment, report, slides
 
-## How to run
-```bash
-git clone <repo-link>
-cd <repo-folder>
-pip install -r requirements.txt
-```
-Training and app commands will be added in Weeks 2 to 4.
+## How to run (Week 2 notebook)
+1. Open `notebooks/01_eda_baseline.ipynb` in Google Colab (File > Open notebook > GitHub, or upload it).
+2. Runtime > Change runtime type > T4 GPU.
+3. Run all cells with `DEBUG = True` first (quick test). Then set `DEBUG = False`, restart the session, and run all cells.
+4. Set `RUN_TEST = True` only once, at the very end, to produce the final test results.
+
+The notebook downloads the three datasets inside Colab, so nothing large is stored in this repository.
+
+## Baseline results (Week 2)
+Fill this table from `reports/baseline_results.csv` after the final run.
+
+| Model | Test set | Accuracy | Macro F1 | EER | AUC |
+|---|---|---|---|---|---|
+| Baseline 1: Logistic Regression | ASVspoof 2019 LA eval | | | | |
+| Baseline 1: Logistic Regression | In-the-Wild | | | | |
+| Baseline 1: Logistic Regression | FoR for-norm test | | | | |
+| Baseline 2: Small CNN | ASVspoof 2019 LA eval | | | | |
+| Baseline 2: Small CNN | In-the-Wild | | | | |
+| Baseline 2: Small CNN | FoR for-norm test | | | | |
 
 ## Folder structure
 | Folder / file | Purpose |
