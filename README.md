@@ -41,16 +41,20 @@ Large datasets are not stored in this repository. See `data/README.md` for downl
 The notebook downloads the three datasets inside Colab, so nothing large is stored in this repository.
 
 ## Baseline results (Week 2)
-Fill this table from `reports/baseline_results.csv` after the final run.
+Final test results (each test set used once; threshold 0.5; seed 42). Full numbers: `reports/baseline_results.csv`.
 
 | Model | Test set | Accuracy | Macro F1 | EER | AUC |
 |---|---|---|---|---|---|
-| Baseline 1: Logistic Regression | ASVspoof 2019 LA eval | | | | |
-| Baseline 1: Logistic Regression | In-the-Wild | | | | |
-| Baseline 1: Logistic Regression | FoR for-norm test | | | | |
-| Baseline 2: Small CNN | ASVspoof 2019 LA eval | | | | |
-| Baseline 2: Small CNN | In-the-Wild | | | | |
-| Baseline 2: Small CNN | FoR for-norm test | | | | |
+| Baseline 1: Logistic Regression | ASVspoof 2019 LA eval (unseen attacks) | 0.628 | 0.543 | 19.8% | 0.880 |
+| Baseline 1: Logistic Regression | In-the-Wild | 0.325 | 0.258 | 65.7% | 0.308 |
+| Baseline 1: Logistic Regression | FoR for-norm test | 0.510 | 0.338 | 96.1% | 0.008 |
+| Baseline 2: Small CNN | ASVspoof 2019 LA eval (unseen attacks) | 0.935 | 0.853 | 7.2% | 0.977 |
+| Baseline 2: Small CNN | In-the-Wild | 0.357 | 0.271 | 59.4% | 0.365 |
+| Baseline 2: Small CNN | FoR for-norm test | 0.497 | 0.332 | 96.5% | 0.006 |
+
+Validation (dev) set: Logistic Regression EER 6.4% (AUC 0.983); Small CNN EER 1.5% (AUC 0.9985). Training time: 2.2 s and 172 s on a Colab T4.
+
+**How to read this.** The CNN is clearly better than Logistic Regression in-domain. On the two unseen datasets both models fail: EER above 50% and AUC below 0.5 mean the ranking of real and fake clips is reversed. The EDA (see `reports/eda_observations.md`) points to dataset-specific cues such as signal level, silence and clip length. Week 3 tests whether augmentation reduces this gap.
 
 ## Folder structure
 | Folder / file | Purpose |
