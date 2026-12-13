@@ -1,0 +1,6 @@
+dataset,split,fake,real,total,fake_share_%
+ASVspoof2019_LA,dev,22296,2548,24844,89.7
+ASVspoof2019_LA,eval,63882,7355,71237,89.7
+ASVspoof2019_LA,train,22800,2580,25380,89.8
+FoR_norm,test,2370,2264,4634,51.1
+InTheWild,test,11816,19963,31779,37.2
